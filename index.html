@@ -46,7 +46,6 @@
             position: relative;
             z-index: 10;
             border: 2px solid rgba(255, 255, 255, 0.5);
-            /* إخفاء شريط التمرير لشكل أجمل */
             scrollbar-width: none; 
         }
         .page::-webkit-scrollbar { display: none; }
@@ -129,15 +128,15 @@
         #love-letter {
             display: none; 
             margin-top: 25px; 
-            text-align: right; 
+            text-align: center; 
             background: rgba(255, 255, 255, 0.95); 
             padding: 25px; 
             border-radius: 20px; 
-            border-right: 5px solid #ff4d6d;
+            border: 3px solid #ff4d6d;
             box-shadow: 0 5px 15px rgba(0,0,0,0.1);
         }
-        #love-letter h2 { color: #d00000; text-align: center; font-size: 1.8em; margin-top: 0;}
-        #love-letter p { font-size: 1.1em; color: #333; line-height: 1.8; font-weight: 600;}
+        #love-letter p { font-size: 1.15em; color: #333; line-height: 1.8; font-weight: 600;}
+        .signature { font-weight: bold; color: #d00000; font-size: 1.2em; margin-top: 15px; }
 
         /* البالونات الخاصة بالصفحة الثالثة */
         .balloon-container {
@@ -175,7 +174,7 @@
         <button onclick="goToPage('page2')">ابدئي الرحلة</button>
     </div>
 
-    <!-- المرحلة 2: فيديو الذكريات (زر مخفي) -->
+    <!-- المرحلة 2: فيديو الذكريات -->
     <div id="page2" class="page">
         <h1>إلى أجمل صدفة 📸</h1>
         <p>شاهدي هذا الفيديو للنهاية...</p>
@@ -209,21 +208,21 @@
             <source src="video2.mp4" type="video/mp4">
         </video>
 
-        <!-- رسالة الحب (تظهر بعد انتهاء الفيديو) -->
+        <!-- رسالة الحب الخاصة بك -->
         <div id="love-letter">
-            <h2>إلى نبض قلبي أنفال 💖</h2>
             <p>
-                كل عام وأنتِ أجمل صدفة في حياتي. منذ ذلك اليوم الذي جمعنا، تغير كل شيء، وأصبحتِ أنتِ الفرحة التي تسكن أيامي.<br><br>
-                في يوم ميلادك، لا أتمنى سوى أن أرى ابتسامتك تضيء وجهك دائماً، وأن نحقق كل أحلامنا معاً خطوة بخطوة.<br><br>
-                أنتِ لستِ فقط حبيبتي، بل أنتِ "أنفولتي" وكل أشيائي الجميلة. شكراً لوجودك في حياتي.<br><br>
-                أحبك جداً،<br>
-                أسامة
+                كل عام وأنتِ أجمل صدفة في حياتي.<br><br>
+                في يوم ميلادك، مانتمنالك غير الخير و نبقى نشوف فضحكتك الشابة و عيونك الشابين يا عيوني ، بإذن الله نديرو وش رانا حابين في زوج مع بعضانا .<br><br>
+                أنتِ مشي غير انفولتي نتي حياتي و نتي عيوني ونتي كلش نحبك بزاااف بزافف ، نتي اجمل صدفة صراتلي في حياتي ، ربي يخليك دايمن ليا .<br><br>
+                نبغيييييك ياااااو <br>
+                ربي يجمعنا فالحلال ان شاء الله
             </p>
+            <div class="signature">أسامة مالك الملوك و عابر القارات</div>
         </div>
     </div>
 
     <script>
-        // إطلاق المفرقعات الاحتفالية عند فتح الموقع (الصفحة الأولى)
+        // إطلاق المفرقعات الاحتفالية عند فتح الموقع
         window.onload = function() {
             var duration = 3 * 1000;
             var end = Date.now() + duration;
