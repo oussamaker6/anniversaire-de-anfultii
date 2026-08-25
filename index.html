@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>عيد ميلاد سعيد أنفولتي</title>
-    <!-- استدعاء خط عربي أنيق -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <!-- مكتبة المفرقعات والاحتفالات العصرية -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     
     <style>
         :root {
@@ -18,7 +19,6 @@
         body, html {
             margin: 0; padding: 0;
             font-family: 'Cairo', sans-serif;
-            /* خلفية بتدرج لوني رومانسي */
             background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
             color: var(--text-dark);
             height: 100vh;
@@ -29,7 +29,6 @@
             position: relative;
         }
 
-        /* تصميم الصفحات بتأثير الزجاج الشفاف الفخم */
         .page {
             display: none;
             width: 90%;
@@ -47,13 +46,21 @@
             position: relative;
             z-index: 10;
             border: 2px solid rgba(255, 255, 255, 0.5);
+            /* إخفاء شريط التمرير لشكل أجمل */
+            scrollbar-width: none; 
         }
+        .page::-webkit-scrollbar { display: none; }
 
         .active-page { display: block; }
 
         @keyframes popIn {
             0% { opacity: 0; transform: scale(0.8) translateY(30px); }
             100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        
+        @keyframes fadeInLetter {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
         }
 
         h1 { 
@@ -65,7 +72,6 @@
         
         p { font-size: 1.2em; font-weight: bold; color: #4a0404; }
 
-        /* الأزرار العصرية */
         button {
             background: linear-gradient(45deg, #ff4d6d, #ff758c);
             color: white;
@@ -88,7 +94,6 @@
             box-shadow: 0 12px 20px rgba(255, 77, 109, 0.6);
         }
 
-        /* حقل إدخال التاريخ */
         input[type="password"] {
             padding: 15px;
             border: 2px solid #ffb3c6;
@@ -104,12 +109,10 @@
             font-family: 'Cairo', sans-serif;
             transition: border 0.3s;
         }
-        
         input[type="password"]:focus { border-color: #ff4d6d; }
 
         .error-message { color: #d00000; font-size: 15px; margin-top: 15px; display: none; font-weight: bold; }
 
-        /* الفيديوهات */
         video {
             width: 100%;
             border-radius: 15px;
@@ -122,92 +125,82 @@
         
         .hint { font-size: 14px; color: #777; margin-bottom: 20px; font-weight: normal;}
 
-        /* تنسيق البالونات */
-        .balloon-container {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            pointer-events: none;
-            z-index: 5;
-            overflow: hidden;
+        /* تنسيق رسالة الحب المخفية */
+        #love-letter {
+            display: none; 
+            margin-top: 25px; 
+            text-align: right; 
+            background: rgba(255, 255, 255, 0.95); 
+            padding: 25px; 
+            border-radius: 20px; 
+            border-right: 5px solid #ff4d6d;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
         }
+        #love-letter h2 { color: #d00000; text-align: center; font-size: 1.8em; margin-top: 0;}
+        #love-letter p { font-size: 1.1em; color: #333; line-height: 1.8; font-weight: 600;}
 
+        /* البالونات الخاصة بالصفحة الثالثة */
+        .balloon-container {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 5; overflow: hidden;
+        }
         .balloon {
-            position: absolute;
-            bottom: -150px;
-            width: 40px;
-            height: 55px;
+            position: absolute; bottom: -150px; width: 40px; height: 55px;
             background-color: #ff4d6d;
             border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
             box-shadow: inset -5px -5px 10px rgba(0,0,0,0.1);
             animation: floatUp linear forwards;
         }
-
         .balloon::before {
-            content: '';
-            position: absolute;
-            bottom: -8px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 0; height: 0;
-            border-left: 5px solid transparent;
-            border-right: 5px solid transparent;
-            border-bottom: 10px solid inherit;
+            content: ''; position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%);
+            width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 10px solid inherit;
         }
-
         .balloon::after {
-            content: '';
-            position: absolute;
-            bottom: -50px;
-            left: 50%;
-            width: 1px;
-            height: 50px;
-            background: rgba(255,255,255,0.5);
+            content: ''; position: absolute; bottom: -50px; left: 50%; width: 1px; height: 50px; background: rgba(255,255,255,0.5);
         }
-
         @keyframes floatUp {
             0% { transform: translateY(0) rotate(0deg); opacity: 1; }
             100% { transform: translateY(-120vh) rotate(20deg); opacity: 0; }
         }
-
     </style>
 </head>
 <body>
 
-    <!-- حاوية البالونات المخفية -->
     <div class="balloon-container" id="balloons"></div>
 
-    <!-- المرحلة 1: الترحيب -->
+    <!-- المرحلة 1: الترحيب والمفرقعات العصرية -->
     <div id="page1" class="page active-page">
         <h1>عيد ميلاد سعيد أنفولتي 💖</h1>
         <p>مستعدة لرحلة صغيرة في أجمل ذكرياتنا؟</p>
         <button onclick="goToPage('page2')">ابدئي الرحلة</button>
     </div>
 
-    <!-- المرحلة 2: الفيديو الأول (الذكريات) -->
+    <!-- المرحلة 2: فيديو الذكريات (زر مخفي) -->
     <div id="page2" class="page">
         <h1>إلى أجمل صدفة 📸</h1>
-        <p>شاهدي هذا الفيديو أولاً...</p>
+        <p>شاهدي هذا الفيديو للنهاية...</p>
         
         <video id="video-1" controls playsinline>
             <source src="video1.mp4" type="video/mp4">
         </video>
         
         <br>
-        <button onclick="pauseVideoAndGo('video-1', 'page3')">الخطوة التالية</button>
+        <!-- الزر يبدأ مخفياً -->
+        <button id="next-btn" style="display: none;" onclick="pauseVideoAndGo('video-1', 'page3')">الخطوة التالية</button>
     </div>
 
     <!-- المرحلة 3: تحدي الذكريات -->
     <div id="page3" class="page">
         <h1>تحدي الذكريات 🔐</h1>
         <p>ما هو تاريخ أول لقاء بيننا؟</p>
-        <p class="hint">(يوم شهر سنة - مثال: 13082025)</p>
+        <p class="hint">مثلاً يكون الرمز هكذا: 01012020</p>
         <input type="password" id="secret-code" placeholder="أدخلي التاريخ هنا">
         <br>
         <button onclick="checkCode()">افتحي المفاجأة</button>
         <div id="error-msg" class="error-message">التاريخ غير صحيح، حاولي تذكر ذلك اليوم المميز!</div>
     </div>
 
-    <!-- المرحلة 4: الفيديو الثاني (الاحتفال) -->
+    <!-- المرحلة 4: فيديو الكعكة ورسالة الحب -->
     <div id="page4" class="page">
         <h1>كل عام وأنتِ بقلبي 🎂</h1>
         <p>تمني أمنية! 🕯️</p>
@@ -215,9 +208,37 @@
         <video id="video-2" controls playsinline>
             <source src="video2.mp4" type="video/mp4">
         </video>
+
+        <!-- رسالة الحب (تظهر بعد انتهاء الفيديو) -->
+        <div id="love-letter">
+            <h2>إلى نبض قلبي أنفال 💖</h2>
+            <p>
+                كل عام وأنتِ أجمل صدفة في حياتي. منذ ذلك اليوم الذي جمعنا، تغير كل شيء، وأصبحتِ أنتِ الفرحة التي تسكن أيامي.<br><br>
+                في يوم ميلادك، لا أتمنى سوى أن أرى ابتسامتك تضيء وجهك دائماً، وأن نحقق كل أحلامنا معاً خطوة بخطوة.<br><br>
+                أنتِ لستِ فقط حبيبتي، بل أنتِ "أنفولتي" وكل أشيائي الجميلة. شكراً لوجودك في حياتي.<br><br>
+                أحبك جداً،<br>
+                أسامة
+            </p>
+        </div>
     </div>
 
     <script>
+        // إطلاق المفرقعات الاحتفالية عند فتح الموقع (الصفحة الأولى)
+        window.onload = function() {
+            var duration = 3 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 5, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#ff4d6d', '#ffb3c6', '#ffffff']
+                });
+                confetti({
+                    particleCount: 5, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#ff4d6d', '#ffb3c6', '#ffffff']
+                });
+                if (Date.now() < end) { requestAnimationFrame(frame); }
+            }());
+        };
+
         function goToPage(pageId) {
             document.querySelectorAll('.page').forEach(page => {
                 page.classList.remove('active-page');
@@ -230,23 +251,38 @@
             goToPage(nextPage);
         }
 
+        // إظهار زر "الخطوة التالية" فقط بعد انتهاء الفيديو الأول
+        document.getElementById('video-1').addEventListener('ended', function() {
+            let btn = document.getElementById('next-btn');
+            btn.style.display = 'inline-block';
+            btn.style.animation = 'popIn 0.5s ease forwards';
+        });
+
+        // إظهار رسالة الحب فقط بعد انتهاء الفيديو الثاني
+        document.getElementById('video-2').addEventListener('ended', function() {
+            let letter = document.getElementById('love-letter');
+            letter.style.display = 'block';
+            letter.style.animation = 'fadeInLetter 1.2s ease forwards';
+            
+            // تمرير الشاشة للأسفل تلقائياً لترى الرسالة
+            setTimeout(() => {
+                document.getElementById('page4').scrollTo({ top: 1000, behavior: 'smooth' });
+            }, 500);
+        });
+
         const CORRECT_CODE = "13082025";
 
         function checkCode() {
             const userInput = document.getElementById('secret-code').value;
             if (userInput === CORRECT_CODE) {
-                // الانتقال للصفحة الأخيرة وتشغيل الفيديو
                 goToPage('page4');
                 document.getElementById('video-2').play();
-                
-                // إطلاق البالونات فوراً
                 releaseBalloons();
             } else {
                 document.getElementById('error-msg').style.display = 'block';
             }
         }
 
-        // دالة إطلاق البالونات بشكل جمالي
         function releaseBalloons() {
             const container = document.getElementById('balloons');
             const colors = ['#ff4d6d', '#ffb3c6', '#ff7eb3', '#ffffff', '#c9184a'];
@@ -257,17 +293,12 @@
                     balloon.className = 'balloon';
                     balloon.style.left = Math.random() * 95 + 'vw';
                     balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-                    // تلوين ذيل البالون ليتناسب مع لونه
                     balloon.style.borderBottomColor = balloon.style.backgroundColor;
-                    
-                    let duration = Math.random() * 4 + 6; // سرعة عشوائية بين 6 و 10 ثواني
+                    let duration = Math.random() * 4 + 6;
                     balloon.style.animationDuration = duration + 's';
-                    
                     container.appendChild(balloon);
-                    
-                    // إزالة البالون بعد انتهاء حركته لتخفيف الحمل على المتصفح
                     setTimeout(() => { balloon.remove(); }, duration * 1000);
-                }, i * 200); // إطلاق البالونات بتتابع زمني
+                }, i * 200);
             }
         }
     </script>
