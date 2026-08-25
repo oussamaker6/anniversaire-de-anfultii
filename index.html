@@ -4,154 +4,220 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>عيد ميلاد سعيد أنفولتي</title>
+    <!-- استدعاء خط عربي أنيق -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    
     <style>
         :root {
-            --primary-pink: #ffb6c1;
-            --dark-pink: #ff69b4;
-            --white: #ffffff;
-            --text-color: #333;
+            --primary: #ff758c;
+            --secondary: #ff7eb3;
+            --white: rgba(255, 255, 255, 0.85);
+            --text-dark: #6a040f;
         }
 
         body, html {
             margin: 0; padding: 0;
-            font-family: 'Tajawal', sans-serif;
-            background-color: var(--primary-pink);
-            color: var(--text-color);
+            font-family: 'Cairo', sans-serif;
+            /* خلفية بتدرج لوني رومانسي */
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--text-dark);
             height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             overflow: hidden;
+            position: relative;
         }
 
-        /* حاوية الصفحات */
+        /* تصميم الصفحات بتأثير الزجاج الشفاف الفخم */
         .page {
             display: none;
             width: 90%;
-            max-width: 600px;
+            max-width: 550px;
             background: var(--white);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
             padding: 40px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
             text-align: center;
-            animation: fadeIn 0.8s ease-in-out;
-            max-height: 90vh;
+            animation: popIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            max-height: 85vh;
             overflow-y: auto;
+            position: relative;
+            z-index: 10;
+            border: 2px solid rgba(255, 255, 255, 0.5);
         }
 
-        .active-page {
-            display: block;
+        .active-page { display: block; }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.8) translateY(30px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+        h1 { 
+            color: #d00000; 
+            margin-bottom: 15px; 
+            font-size: 2.2em;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
         }
+        
+        p { font-size: 1.2em; font-weight: bold; color: #4a0404; }
 
-        h1 { color: var(--dark-pink); margin-bottom: 20px;}
-
+        /* الأزرار العصرية */
         button {
-            background-color: var(--dark-pink);
-            color: var(--white);
+            background: linear-gradient(45deg, #ff4d6d, #ff758c);
+            color: white;
             border: none;
-            padding: 12px 30px;
+            padding: 12px 35px;
             font-size: 18px;
-            border-radius: 10px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: bold;
+            border-radius: 50px;
             cursor: pointer;
-            margin-top: 20px;
-            transition: background 0.3s;
+            margin-top: 25px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 15px rgba(255, 77, 109, 0.4);
             width: 100%;
             max-width: 250px;
         }
 
-        button:hover { background-color: #d1478e; }
+        button:hover { 
+            transform: translateY(-3px) scale(1.05); 
+            box-shadow: 0 12px 20px rgba(255, 77, 109, 0.6);
+        }
 
+        /* حقل إدخال التاريخ */
         input[type="password"] {
-            padding: 12px;
-            border: 2px solid var(--primary-pink);
-            border-radius: 10px;
-            font-size: 18px;
+            padding: 15px;
+            border: 2px solid #ffb3c6;
+            border-radius: 15px;
+            font-size: 20px;
             text-align: center;
             outline: none;
             margin-top: 15px;
             width: 80%;
             max-width: 250px;
+            background: rgba(255,255,255,0.9);
+            color: #d00000;
+            font-family: 'Cairo', sans-serif;
+            transition: border 0.3s;
         }
+        
+        input[type="password"]:focus { border-color: #ff4d6d; }
 
-        .error-message {
-            color: red; font-size: 14px; margin-top: 10px; display: none;
-        }
+        .error-message { color: #d00000; font-size: 15px; margin-top: 15px; display: none; font-weight: bold; }
 
-        /* تنسيق الفيديوهات */
+        /* الفيديوهات */
         video {
             width: 100%;
             border-radius: 15px;
             outline: none;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            margin-bottom: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            margin-bottom: 10px;
             background-color: #000;
+            border: 3px solid white;
         }
         
-        .hint {
-            font-size: 13px; color: gray; margin-bottom: 20px;
+        .hint { font-size: 14px; color: #777; margin-bottom: 20px; font-weight: normal;}
+
+        /* تنسيق البالونات */
+        .balloon-container {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
         }
+
+        .balloon {
+            position: absolute;
+            bottom: -150px;
+            width: 40px;
+            height: 55px;
+            background-color: #ff4d6d;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            box-shadow: inset -5px -5px 10px rgba(0,0,0,0.1);
+            animation: floatUp linear forwards;
+        }
+
+        .balloon::before {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0; height: 0;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-bottom: 10px solid inherit;
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            width: 1px;
+            height: 50px;
+            background: rgba(255,255,255,0.5);
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(20deg); opacity: 0; }
+        }
+
     </style>
 </head>
 <body>
 
+    <!-- حاوية البالونات المخفية -->
+    <div class="balloon-container" id="balloons"></div>
+
     <!-- المرحلة 1: الترحيب -->
     <div id="page1" class="page active-page">
         <h1>عيد ميلاد سعيد أنفولتي 💖</h1>
-        <p>مستعدة لرحلة صغيرة في ذكرياتنا؟</p>
+        <p>مستعدة لرحلة صغيرة في أجمل ذكرياتنا؟</p>
         <button onclick="goToPage('page2')">ابدئي الرحلة</button>
     </div>
 
-    <!-- المرحلة 2: الفيديو الأول (الذكريات والفلاش باك) -->
+    <!-- المرحلة 2: الفيديو الأول (الذكريات) -->
     <div id="page2" class="page">
         <h1>إلى أجمل صدفة 📸</h1>
         <p>شاهدي هذا الفيديو أولاً...</p>
         
-        <!-- دمج الفيديو الأول هنا -->
         <video id="video-1" controls playsinline>
-            <source src="assets/video1.mp4" type="video/mp4">
-            متصفحك لا يدعم تشغيل الفيديو.
+            <source src="video1.mp4" type="video/mp4">
         </video>
         
         <br>
-        <button onclick="pauseVideoAndGo('video-1', 'page3')">التالي</button>
+        <button onclick="pauseVideoAndGo('video-1', 'page3')">الخطوة التالية</button>
     </div>
 
-    <!-- المرحلة 3: تحدي الذكريات (كلمة السر) -->
+    <!-- المرحلة 3: تحدي الذكريات -->
     <div id="page3" class="page">
         <h1>تحدي الذكريات 🔐</h1>
-        <p>بما أنك شاهدتِ البداية، ما هو تاريخ أول لقاء بيننا؟</p>
+        <p>ما هو تاريخ أول لقاء بيننا؟</p>
         <p class="hint">(يوم شهر سنة - مثال: 13082025)</p>
         <input type="password" id="secret-code" placeholder="أدخلي التاريخ هنا">
         <br>
-        <button onclick="checkCode()">إشعال الشموع</button>
-        <div id="error-msg" class="error-message">التاريخ غير صحيح، تذكري جيداً!</div>
+        <button onclick="checkCode()">افتحي المفاجأة</button>
+        <div id="error-msg" class="error-message">التاريخ غير صحيح، حاولي تذكر ذلك اليوم المميز!</div>
     </div>
 
-    <!-- المرحلة 4: الفيديو الثاني (الكعكة والشموع + الأغنية) -->
+    <!-- المرحلة 4: الفيديو الثاني (الاحتفال) -->
     <div id="page4" class="page">
         <h1>كل عام وأنتِ بقلبي 🎂</h1>
-        
-        <!-- دمج الفيديو الثاني هنا -->
-        <video id="video-2" controls playsinline>
-            <source src="assets/video2.mp4" type="video/mp4">
-            متصفحك لا يدعم تشغيل الفيديو.
-        </video>
-        
         <p>تمني أمنية! 🕯️</p>
         
-        <!-- دمج أغنية عيد الميلاد المخفية لتعمل مع الفيديو -->
-        <audio id="birthday-song" loop>
-            <source src="assets/song.mp3" type="audio/mpeg">
-        </audio>
+        <video id="video-2" controls playsinline>
+            <source src="video2.mp4" type="video/mp4">
+        </video>
     </div>
 
     <script>
-        // دالة للتنقل بين الصفحات
         function goToPage(pageId) {
             document.querySelectorAll('.page').forEach(page => {
                 page.classList.remove('active-page');
@@ -159,32 +225,49 @@
             document.getElementById(pageId).classList.add('active-page');
         }
 
-        // دالة لإيقاف الفيديو الأول عند الانتقال للصفحة التالية
         function pauseVideoAndGo(videoId, nextPage) {
             document.getElementById(videoId).pause();
             goToPage(nextPage);
         }
 
-        // التحقق من الكود السري (تاريخ أول لقاء)
         const CORRECT_CODE = "13082025";
 
         function checkCode() {
             const userInput = document.getElementById('secret-code').value;
             if (userInput === CORRECT_CODE) {
-                // الانتقال لصفحة الكعكة
+                // الانتقال للصفحة الأخيرة وتشغيل الفيديو
                 goToPage('page4');
-                
-                // تشغيل فيديو الكعكة تلقائياً
                 document.getElementById('video-2').play();
                 
-                // تشغيل الأغنية السورية تلقائياً في الخلفية
-                document.getElementById('birthday-song').play().catch(error => {
-                    console.log("يجب على المستخدم التفاعل أولاً لتشغيل الصوت");
-                });
-                
+                // إطلاق البالونات فوراً
+                releaseBalloons();
             } else {
-                // إظهار رسالة الخطأ
                 document.getElementById('error-msg').style.display = 'block';
+            }
+        }
+
+        // دالة إطلاق البالونات بشكل جمالي
+        function releaseBalloons() {
+            const container = document.getElementById('balloons');
+            const colors = ['#ff4d6d', '#ffb3c6', '#ff7eb3', '#ffffff', '#c9184a'];
+            
+            for (let i = 0; i < 35; i++) {
+                setTimeout(() => {
+                    let balloon = document.createElement('div');
+                    balloon.className = 'balloon';
+                    balloon.style.left = Math.random() * 95 + 'vw';
+                    balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    // تلوين ذيل البالون ليتناسب مع لونه
+                    balloon.style.borderBottomColor = balloon.style.backgroundColor;
+                    
+                    let duration = Math.random() * 4 + 6; // سرعة عشوائية بين 6 و 10 ثواني
+                    balloon.style.animationDuration = duration + 's';
+                    
+                    container.appendChild(balloon);
+                    
+                    // إزالة البالون بعد انتهاء حركته لتخفيف الحمل على المتصفح
+                    setTimeout(() => { balloon.remove(); }, duration * 1000);
+                }, i * 200); // إطلاق البالونات بتتابع زمني
             }
         }
     </script>
