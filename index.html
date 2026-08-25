@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيد ميلاد سعيد أنفولتي</title>
+    <style>
+        :root {
+            --primary-pink: #ffb6c1;
+            --dark-pink: #ff69b4;
+            --white: #ffffff;
+            --text-color: #333;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--primary-pink);
+            color: var(--text-color);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* حاوية الصفحات */
+        .page {
+            display: none;
+            width: 90%;
+            max-width: 600px;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            animation: fadeIn 0.8s ease-in-out;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .active-page {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 { color: var(--dark-pink); margin-bottom: 20px;}
+
+        button {
+            background-color: var(--dark-pink);
+            color: var(--white);
+            border: none;
+            padding: 12px 30px;
+            font-size: 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.3s;
+            width: 100%;
+            max-width: 250px;
+        }
+
+        button:hover { background-color: #d1478e; }
+
+        input[type="password"] {
+            padding: 12px;
+            border: 2px solid var(--primary-pink);
+            border-radius: 10px;
+            font-size: 18px;
+            text-align: center;
+            outline: none;
+            margin-top: 15px;
+            width: 80%;
+            max-width: 250px;
+        }
+
+        .error-message {
+            color: red; font-size: 14px; margin-top: 10px; display: none;
+        }
+
+        /* تنسيق الفيديوهات */
+        video {
+            width: 100%;
+            border-radius: 15px;
+            outline: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 15px;
+            background-color: #000;
+        }
+        
+        .hint {
+            font-size: 13px; color: gray; margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- المرحلة 1: الترحيب -->
+    <div id="page1" class="page active-page">
+        <h1>عيد ميلاد سعيد أنفولتي 💖</h1>
+        <p>مستعدة لرحلة صغيرة في ذكرياتنا؟</p>
+        <button onclick="goToPage('page2')">ابدئي الرحلة</button>
+    </div>
+
+    <!-- المرحلة 2: الفيديو الأول (الذكريات والفلاش باك) -->
+    <div id="page2" class="page">
+        <h1>إلى أجمل صدفة 📸</h1>
+        <p>شاهدي هذا الفيديو أولاً...</p>
+        
+        <!-- دمج الفيديو الأول هنا -->
+        <video id="video-1" controls playsinline>
+            <source src="assets/video1.mp4" type="video/mp4">
+            متصفحك لا يدعم تشغيل الفيديو.
+        </video>
+        
+        <br>
+        <button onclick="pauseVideoAndGo('video-1', 'page3')">التالي</button>
+    </div>
+
+    <!-- المرحلة 3: تحدي الذكريات (كلمة السر) -->
+    <div id="page3" class="page">
+        <h1>تحدي الذكريات 🔐</h1>
+        <p>بما أنك شاهدتِ البداية، ما هو تاريخ أول لقاء بيننا؟</p>
+        <p class="hint">(يوم شهر سنة - مثال: 13082025)</p>
+        <input type="password" id="secret-code" placeholder="أدخلي التاريخ هنا">
+        <br>
+        <button onclick="checkCode()">إشعال الشموع</button>
+        <div id="error-msg" class="error-message">التاريخ غير صحيح، تذكري جيداً!</div>
+    </div>
+
+    <!-- المرحلة 4: الفيديو الثاني (الكعكة والشموع + الأغنية) -->
+    <div id="page4" class="page">
+        <h1>كل عام وأنتِ بقلبي 🎂</h1>
+        
+        <!-- دمج الفيديو الثاني هنا -->
+        <video id="video-2" controls playsinline>
+            <source src="assets/video2.mp4" type="video/mp4">
+            متصفحك لا يدعم تشغيل الفيديو.
+        </video>
+        
+        <p>تمني أمنية! 🕯️</p>
+        
+        <!-- دمج أغنية عيد الميلاد المخفية لتعمل مع الفيديو -->
+        <audio id="birthday-song" loop>
+            <source src="assets/song.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <script>
+        // دالة للتنقل بين الصفحات
+        function goToPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active-page');
+            });
+            document.getElementById(pageId).classList.add('active-page');
+        }
+
+        // دالة لإيقاف الفيديو الأول عند الانتقال للصفحة التالية
+        function pauseVideoAndGo(videoId, nextPage) {
+            document.getElementById(videoId).pause();
+            goToPage(nextPage);
+        }
+
+        // التحقق من الكود السري (تاريخ أول لقاء)
+        const CORRECT_CODE = "13082025";
+
+        function checkCode() {
+            const userInput = document.getElementById('secret-code').value;
+            if (userInput === CORRECT_CODE) {
+                // الانتقال لصفحة الكعكة
+                goToPage('page4');
+                
+                // تشغيل فيديو الكعكة تلقائياً
+                document.getElementById('video-2').play();
+                
+                // تشغيل الأغنية السورية تلقائياً في الخلفية
+                document.getElementById('birthday-song').play().catch(error => {
+                    console.log("يجب على المستخدم التفاعل أولاً لتشغيل الصوت");
+                });
+                
+            } else {
+                // إظهار رسالة الخطأ
+                document.getElementById('error-msg').style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
